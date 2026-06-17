@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-md sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="/">
+      <i class="fa-regular fa-compass brand-icon"></i>
+      <span class="brand-text">Wanderlust</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Search Bar -->
+      <form class="d-flex mx-auto search-form" action="/listings" method="GET">
+        <div class="input-group">
+          <input class="form-control search-input" type="search" name="search"
+            placeholder="Search destinations..." value="<%= typeof search !== 'undefined' ? search : '' %>">
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="navbar-nav ms-auto align-items-center gap-2">
+        <a class="nav-link" href="/listings">Listings</a>
+        <% if(!currUser) { %>
+          <a class="nav-link" href="/signup">Sign Up</a>
+          <a class="btn btn-dark nav-btn" href="/login">Login</a>
+        <% } else { %>
+          <a class="nav-link" href="/listings/new">
+            <i class="fa-solid fa-plus"></i> Add Listing
+          </a>
+          <a class="nav-link text-muted" href="#">Hi, <%= currUser.username %></a>
+          <a class="btn btn-outline-dark nav-btn" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

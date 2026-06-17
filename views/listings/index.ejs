@@ -1,0 +1,71 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Category Filter -->
+<div class="category-filter my-3">
+  <div class="d-flex gap-2 flex-wrap">
+    <% const categories = ["All","Beach","Mountain","City","Countryside","Desert","Forest","Lake","Island","Other"]; %>
+    <% categories.forEach(cat => { %>
+      <a href="/listings?category=<%= cat %>"
+         class="btn btn-sm category-btn <%= (!category && cat==='All') || category===cat ? 'active' : '' %>">
+        <% if(cat==='Beach') { %><i class="fa-solid fa-umbrella-beach"></i>
+        <% } else if(cat==='Mountain') { %><i class="fa-solid fa-mountain"></i>
+        <% } else if(cat==='City') { %><i class="fa-solid fa-city"></i>
+        <% } else if(cat==='Countryside') { %><i class="fa-solid fa-tractor"></i>
+        <% } else if(cat==='Desert') { %><i class="fa-solid fa-sun"></i>
+        <% } else if(cat==='Forest') { %><i class="fa-solid fa-tree"></i>
+        <% } else if(cat==='Lake') { %><i class="fa-solid fa-water"></i>
+        <% } else if(cat==='Island') { %><i class="fa-solid fa-anchor"></i>
+        <% } else if(cat==='Other') { %><i class="fa-solid fa-globe"></i>
+        <% } else { %><i class="fa-solid fa-border-all"></i><% } %>
+        <%= cat %>
+      </a>
+    <% }) %>
+  </div>
+</div>
+
+<!-- Search info -->
+<% if(typeof search !== 'undefined' && search) { %>
+  <p class="text-muted mb-3">
+    Results for "<strong><%= search %></strong>" — <%= allListings.length %> found
+    <a href="/listings" class="ms-2 text-dark">&times; Clear</a>
+  </p>
+<% } %>
+
+<!-- Listings Grid -->
+<% if(allListings.length === 0) { %>
+  <div class="text-center py-5">
+    <i class="fa-solid fa-magnifying-glass fa-3x text-muted mb-3"></i>
+    <h4 class="text-muted">No listings found</h4>
+    <p>Try a different search or category.</p>
+    <a href="/listings" class="btn btn-dark">View All</a>
+  </div>
+<% } else { %>
+  <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-1 g-4 mb-5">
+    <% for(let listing of allListings) { %>
+      <div class="col">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <div class="card listing-card">
+            <div class="img-wrapper">
+              <img src="<%= listing.image.url %>"
+                   class="card-img-top listing-img"
+                   alt="<%= listing.title %>">
+              <% if(listing.category && listing.category !== 'Other') { %>
+                <span class="category-badge"><%= listing.category %></span>
+              <% } %>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title listing-title"><%= listing.title %></h6>
+              <p class="card-text listing-location text-muted">
+                <i class="fa-solid fa-location-dot"></i>
+                <%= listing.location %>, <%= listing.country %>
+              </p>
+              <p class="card-text listing-price">
+                <strong>₹<%= listing.price.toLocaleString("en-IN") %></strong> / night
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+<% } %>

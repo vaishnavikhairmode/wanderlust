@@ -1,0 +1,134 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4 mb-5">
+  <div class="col-lg-8 offset-lg-2">
+
+    <!-- Listing Header -->
+    <h2 class="listing-show-title"><%= listing.title %></h2>
+    <p class="text-muted mb-3">
+      <i class="fa-solid fa-location-dot"></i>
+      <%= listing.location %>, <%= listing.country %>
+      <% if(listing.category) { %>
+        &nbsp;&bull;&nbsp;<span class="badge bg-secondary"><%= listing.category %></span>
+      <% } %>
+    </p>
+
+    <!-- Listing Image -->
+    <img src="<%= listing.image.url %>" class="show-img rounded-3 mb-3" alt="<%= listing.title %>">
+
+    <!-- Info Card -->
+    <div class="card listing-info-card mb-4">
+      <div class="card-body">
+        <p class="card-text"><%= listing.description %></p>
+        <hr>
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <span class="fs-4 fw-bold">₹<%= listing.price.toLocaleString("en-IN") %></span>
+            <span class="text-muted"> / night</span>
+          </div>
+          <% if(listing.owner) { %>
+            <small class="text-muted">
+              Hosted by <strong><%= listing.owner.username %></strong>
+            </small>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Actions -->
+    <% if(currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
+      <div class="d-flex gap-2 mb-4">
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline-warning">
+          <i class="fa-solid fa-pencil"></i> Edit
+        </a>
+        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this listing?')">
+          <button class="btn btn-outline-danger">
+            <i class="fa-solid fa-trash"></i> Delete
+          </button>
+        </form>
+      </div>
+    <% } %>
+
+    <hr>
+
+    <!-- Review Form -->
+    <% if(currUser) { %>
+      <h4 class="mb-3">Leave a Review</h4>
+      <form action="/listings/<%= listing._id %>/reviews" method="POST"
+            novalidate class="needs-validation mb-4">
+
+        <div class="mb-3">
+          <label class="form-label">Rating</label>
+          <div class="star-rating d-flex gap-2 align-items-center">
+            <input type="range" min="1" max="5" step="1" id="rating"
+                   name="review[rating]" class="form-range" value="3">
+            <span class="rating-display fw-bold" id="ratingDisplay">3 / 5 ⭐</span>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="comment" class="form-label">Your Comment</label>
+          <textarea name="review[comment]" id="comment" rows="4"
+                    class="form-control" placeholder="Share your experience..." required></textarea>
+          <div class="invalid-feedback">Please add a comment before submitting.</div>
+        </div>
+
+        <button class="btn btn-dark">
+          <i class="fa-solid fa-paper-plane"></i> Submit Review
+        </button>
+      </form>
+      <hr>
+    <% } else { %>
+      <div class="alert alert-light border mb-4">
+        <a href="/login" class="text-dark fw-bold">Login</a> to leave a review.
+      </div>
+    <% } %>
+
+    <!-- Reviews List -->
+    <h4>Reviews (<%= listing.reviews.length %>)</h4>
+    <% if(listing.reviews.length === 0) { %>
+      <p class="text-muted">No reviews yet. Be the first!</p>
+    <% } %>
+
+    <div class="row g-3 mt-1">
+      <% for(let review of listing.reviews) { %>
+        <div class="col-md-6">
+          <div class="card review-card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <strong class="review-author">
+                    <i class="fa-solid fa-user-circle me-1 text-muted"></i>
+                    <%= review.author ? review.author.username : "Anonymous" %>
+                  </strong>
+                  <br>
+                  <small class="text-muted">
+                    <%= review.createdAt ? review.createdAt.toLocaleDateString('en-IN', {year:'numeric',month:'short',day:'numeric'}) : '' %>
+                  </small>
+                </div>
+                <div class="review-stars">
+                  <% for(let i = 1; i <= 5; i++) { %>
+                    <i class="fa-<%= i <= review.rating ? 'solid' : 'regular' %> fa-star text-warning"></i>
+                  <% } %>
+                </div>
+              </div>
+              <p class="card-text review-comment"><%= review.comment %></p>
+
+              <!-- Delete review (only author) -->
+              <% if(currUser && review.author && review.author._id.equals(currUser._id)) { %>
+                <form method="POST"
+                      action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                  <button class="btn btn-sm btn-outline-danger mt-1">
+                    <i class="fa-solid fa-trash"></i> Delete
+                  </button>
+                </form>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+</div>

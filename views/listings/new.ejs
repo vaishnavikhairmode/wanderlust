@@ -1,0 +1,73 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4 mb-5">
+  <div class="col-lg-7 col-md-9 mx-auto">
+    <h2 class="mb-4"><i class="fa-solid fa-plus-circle me-2"></i>Create New Listing</h2>
+
+    <form method="POST" action="/listings" novalidate class="needs-validation">
+
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+        <input name="listing[title]" id="title" placeholder="e.g. Cozy Beach House in Goa"
+               class="form-control" type="text" required>
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+        <textarea name="listing[description]" id="description" rows="4"
+                  placeholder="Describe your place..." class="form-control" required></textarea>
+        <div class="invalid-feedback">Please enter a description.</div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-5 mb-3">
+          <label for="price" class="form-label fw-semibold">Price per Night (₹) <span class="text-danger">*</span></label>
+          <input name="listing[price]" id="price" type="number" min="0"
+                 placeholder="e.g. 2500" class="form-control" required>
+          <div class="invalid-feedback">Please enter a valid price.</div>
+        </div>
+
+        <div class="col-md-7 mb-3">
+          <label for="category" class="form-label fw-semibold">Category</label>
+          <select name="listing[category]" id="category" class="form-select">
+            <option value="Other">Select category...</option>
+            <% ["Beach","Mountain","City","Countryside","Desert","Forest","Lake","Island","Other"].forEach(cat => { %>
+              <option value="<%= cat %>"><%= cat %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-7 mb-3">
+          <label for="location" class="form-label fw-semibold">Location <span class="text-danger">*</span></label>
+          <input name="listing[location]" id="location" placeholder="City / Area"
+                 class="form-control" required>
+          <div class="invalid-feedback">Please enter a location.</div>
+        </div>
+
+        <div class="col-md-5 mb-3">
+          <label for="country" class="form-label fw-semibold">Country <span class="text-danger">*</span></label>
+          <input name="listing[country]" id="country" placeholder="e.g. India"
+                 class="form-control" required>
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="image" class="form-label fw-semibold">Image URL</label>
+        <input name="listing[image]" id="image" placeholder="https://..."
+               class="form-control" type="url">
+        <div class="form-text">Leave blank to use a default image.</div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-dark px-4">
+          <i class="fa-solid fa-plus"></i> Create Listing
+        </button>
+        <a href="/listings" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

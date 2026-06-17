@@ -1,0 +1,237 @@
+/* ===================== BASE ===================== */
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 0.75rem 0;
+}
+
+.brand-icon {
+  color: #e74c3c;
+  font-size: 1.8rem;
+}
+
+.brand-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111;
+  margin-left: 6px;
+}
+
+.nav-link {
+  color: #333 !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.nav-link:hover { color: #000 !important; }
+
+.nav-btn {
+  font-size: 0.88rem;
+  padding: 6px 16px;
+  border-radius: 8px;
+}
+
+/* ===================== SEARCH ===================== */
+.search-form {
+  width: 340px;
+}
+
+.search-input {
+  border-radius: 25px 0 0 25px !important;
+  border: 1.5px solid #ddd;
+  font-size: 0.9rem;
+}
+
+.search-input:focus {
+  box-shadow: none;
+  border-color: #aaa;
+}
+
+.search-btn {
+  background-color: #111;
+  color: white;
+  border-radius: 0 25px 25px 0 !important;
+  border: none;
+  padding: 6px 14px;
+}
+
+.search-btn:hover { background-color: #333; color: white; }
+
+/* ===================== CATEGORY FILTER ===================== */
+.category-btn {
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  color: #555;
+  background: #fff;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* ===================== LISTING CARDS ===================== */
+.listing-card {
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.listing-card:hover { transform: translateY(-3px); }
+
+.img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.listing-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.listing-card:hover .listing-img { transform: scale(1.03); }
+
+.category-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255,255,255,0.92);
+  color: #333;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.listing-link { text-decoration: none; color: inherit; }
+
+.card-body { padding: 10px 2px 0 !important; }
+
+.listing-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-location {
+  font-size: 0.82rem;
+  margin-bottom: 3px;
+}
+
+.listing-price {
+  font-size: 0.88rem;
+  margin-bottom: 0;
+}
+
+/* ===================== SHOW PAGE ===================== */
+.listing-show-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.show-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.listing-info-card {
+  border-radius: 12px;
+  border: 1.5px solid #eee;
+}
+
+/* ===================== REVIEWS ===================== */
+.review-card {
+  border-radius: 10px;
+  border: 1.5px solid #eee;
+}
+
+.review-author { font-size: 0.9rem; }
+.review-comment { font-size: 0.9rem; color: #444; }
+
+/* ===================== FORMS ===================== */
+.auth-card {
+  border-radius: 16px;
+  border: 1.5px solid #eee;
+}
+
+.form-control, .form-select {
+  border-radius: 8px !important;
+  border: 1.5px solid #ddd !important;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.07) !important;
+  border-color: #999 !important;
+}
+
+.btn-dark {
+  background-color: #111 !important;
+  border: none !important;
+  border-radius: 8px;
+}
+
+.btn-dark:hover { background-color: #333 !important; }
+
+/* ===================== FOOTER ===================== */
+.f-info {
+  display: flex;
+  min-height: 7rem;
+  background-color: #f3f2f2;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.f-info-links, .f-info-socials, .f-info-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-info-socials i { margin-right: 0.5rem; color: #555; }
+.f-info-links a { color: #555; text-decoration: none; font-size: 0.85rem; }
+.f-info-links a:hover { text-decoration: underline; }
+
+/* ===================== RATING STARS ===================== */
+.rating-display { min-width: 80px; font-size: 0.95rem; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .search-form { width: 100%; margin: 0.5rem 0; }
+  .listing-img { height: 170px; }
+  .show-img { max-height: 260px; }
+}
