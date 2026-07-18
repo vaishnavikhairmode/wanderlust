@@ -50,7 +50,6 @@ Server runs on: http://localhost:8080
 ```
 
 ## 🔑 What was improved
-- Fixed typo: `middelware.js` → `middleware.js`
 - Added **listing ownership** — only owners can edit/delete
 - Added **review authorship** — only authors can delete reviews
 - Added **auto-login after signup**
