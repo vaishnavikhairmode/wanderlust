@@ -5,6 +5,7 @@ const ExpressError = require("./utils/ExpressError");
 // Check if user is logged in
 module.exports.isLoggedIn = (req, res, next) => {
   if (!req.isAuthenticated()) {
+    //redirect url 
     req.session.redirectUrl = req.originalUrl;
     req.flash("error", "You must be logged in to do that!");
     return res.redirect("/login");

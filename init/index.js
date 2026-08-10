@@ -1,26 +1,37 @@
-require("dotenv").config();
 const mongoose = require("mongoose");
-const initdata = require("./data.js");
+const initData = require("./data.js");
 const Listing = require("../models/listing.js");
+const User = require("../models/user.js");
 
-const MONGO_URL =
-  process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderlust";
-
-async function main() {
-  await mongoose.connect(MONGO_URL);
-  console.log("Connected to MongoDB");
-}
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderlust";
 
 main()
-  .then(() => console.log("DB ready"))
-  .catch((err) => console.log(err));
+  .then(() => initDB())
+  .catch((err) => {
+    console.error(err.message);
+  });
+
+async function main() {
+  await mongoose.connect(MONGO_URI);
+}
 
 const initDB = async () => {
   await Listing.deleteMany({});
-  await Listing.insertMany(initdata);
-  console.log("Data initialized");
 
-  await mongoose.connection.close();
+  let sampleOwner = await User.findOne({});
+
+  if (!sampleOwner) {
+    sampleOwner = await User.create({
+      email: "admin@gmail.com",
+      username: "admin",
+    });
+  }
+
+  const updatedData = initData.data.map((obj) => ({
+    ...obj,
+    owner: sampleOwner._id,
+  }));
+
+  await Listing.insertMany(updatedData);
+  mongoose.connection.close();
 };
-
-initDB();

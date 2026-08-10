@@ -1,0 +1,25 @@
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config();
+}
+
+const cloudinary = require("cloudinary").v2;
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_KEY || process.env.CLOUD_KEY,
+  api_secret: process.env.CLOUDINARY_SECRET || process.env.CLOUD_API,
+});
+
+const storage = new CloudinaryStorage({
+  cloudinary,
+  params: {
+    folder: "wanderlust_DEV",
+    allowed_formats: ["png", "jpg", "jpeg"],
+  },
+});
+
+module.exports = {
+  cloudinary,
+  storage,
+};

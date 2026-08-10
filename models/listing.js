@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const Review = require("./review");
 const Schema = mongoose.Schema;
 
-const listingSchema = new mongoose.Schema({
+const listingSchema = new Schema({
   title: {
     type: String,
     required: true,
@@ -27,11 +27,12 @@ const listingSchema = new mongoose.Schema({
   image: {
     url: {
       type: String,
-      default: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
+      default:
+        "https://images.unsplash.com/photo-1625244724120-1fd1d34d00f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
     },
     filename: {
       type: String,
-      default: "default",
+      default: "listingimage",
     },
   },
   owner: {
@@ -40,7 +41,17 @@ const listingSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ["Beach", "Mountain", "City", "Countryside", "Desert", "Forest", "Lake", "Island", "Other"],
+    enum: [
+      "Beach",
+      "Mountain",
+      "City",
+      "Countryside",
+      "Desert",
+      "Forest",
+      "Lake",
+      "Island",
+      "Other",
+    ],
     default: "Other",
   },
   reviews: [
@@ -57,7 +68,7 @@ const listingSchema = new mongoose.Schema({
 
 // Cascade delete reviews when a listing is deleted
 listingSchema.post("findOneAndDelete", async (listing) => {
-  if (listing) {
+  if (listing && listing.reviews.length) {
     await Review.deleteMany({ _id: { $in: listing.reviews } });
   }
 });

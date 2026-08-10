@@ -1,124 +1,69 @@
 const sampleListings = [
-{
-title: "Beach House Goa",
-description: "Beautiful sea view villa near the beach.",
-price: 2000,
-location: "Goa",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
-filename: "beach-house"
-},
-category: "Beach"
-},
-{
-title: "Mountain Cabin",
-description: "Peaceful stay surrounded by mountains.",
-price: 1500,
-location: "Manali",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
-filename: "mountain-cabin"
-},
-category: "Mountain"
-},
-{
-title: "City Apartment",
-description: "Modern apartment in the city center.",
-price: 3000,
-location: "Mumbai",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
-filename: "city-apartment"
-},
-category: "City"
-},
-{
-title: "Forest Retreat",
-description: "Relax in the middle of nature.",
-price: 1800,
-location: "Coorg",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1448375240586-882707db888b",
-filename: "forest-retreat"
-},
-category: "Forest"
-},
-{
-title: "Lake View Cottage",
-description: "Cottage overlooking a peaceful lake.",
-price: 2200,
-location: "Nainital",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
-filename: "lake-cottage"
-},
-category: "Lake"
-},
-{
-title: "Desert Camp",
-description: "Experience luxury camping in the desert.",
-price: 1700,
-location: "Jaisalmer",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
-filename: "desert-camp"
-},
-category: "Desert"
-},
-{
-title: "Island Resort",
-description: "Private island stay with ocean views.",
-price: 4500,
-location: "Andaman",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1519046904884-53103b34b206",
-filename: "island-resort"
-},
-category: "Island"
-},
-{
-title: "Countryside Farmhouse",
-description: "Traditional farmhouse experience.",
-price: 1400,
-location: "Pune",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
-filename: "farmhouse"
-},
-category: "Countryside"
-},
-{
-title: "Luxury Beach Resort",
-description: "Premium beachfront accommodation.",
-price: 5000,
-location: "Kerala",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd",
-filename: "luxury-resort"
-},
-category: "Beach"
-},
-{
-title: "Hilltop Villa",
-description: "Villa with breathtaking mountain views.",
-price: 3500,
-location: "Ooty",
-country: "India",
-image: {
-url: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6",
-filename: "hilltop-villa"
-},
-category: "Mountain"
-}
+  {
+    title: "Cozy Beachfront Cottage",
+    description:
+      "Escape to this beautiful seaside cottage. Enjoy breathtaking sunset views right from your private wooden deck.",
+    price: 2500,
+    location: "Malibu",
+    country: "United States",
+    image: {
+      url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=60",
+      filename: "beachfront_cottage",
+    },
+    category: "Beach",
+  },
+  {
+    title: "Modern Mountain Chalet",
+    description:
+      "A rustic yet luxury getaway nestled in the Swiss Alps. Perfect for skiing enthusiasts and winter lovers.",
+    price: 4200,
+    location: "Zermatt",
+    country: "Switzerland",
+    image: {
+      url: "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=60",
+      filename: "mountain_chalet",
+    },
+    category: "Mountain",
+  },
+  {
+    title: "Penthouse Overlooking Skyline",
+    description:
+      "Experience city living at its finest. High-rise penthouse with floor-to-ceiling windows and premium amenities.",
+    price: 3500,
+    location: "Tokyo",
+    country: "Japan",
+    image: {
+      url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=60",
+      filename: "tokyo_penthouse",
+    },
+    category: "City",
+  },
+  {
+    title: "Serene Lakeside Villa",
+    description:
+      "Relax near crystal clear waters. Comes with a private dock, kayaks, and an outdoor firepit.",
+    price: 1800,
+    location: "Lake Como",
+    country: "Italy",
+    image: {
+      url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=60",
+      filename: "lakeside_villa",
+    },
+    category: "Lake",
+  },
+  {
+    title: "Desert Luxury Glamping Camp",
+    description:
+      "Sleep under starry skies in a high-end luxury tent surrounded by golden sand dunes.",
+    price: 1200,
+    location: "Merzouga",
+    country: "Morocco",
+    image: {
+      url: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=60",
+      filename: "desert_camp",
+    },
+    category: "Desert",
+  },
 ];
 
-module.exports = sampleListings;
+module.exports = { data: sampleListings };
