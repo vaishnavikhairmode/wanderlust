@@ -20,6 +20,12 @@ const ExpressError = require("./utils/ExpressError.js");
 
 const app = express();
 
+// When running behind a proxy (like Render), trust the first proxy
+// so that secure cookies are set correctly when using HTTPS.
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
