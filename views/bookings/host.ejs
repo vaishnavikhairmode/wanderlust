@@ -1,0 +1,21 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container py-4">
+  <div class="mb-4"><h2 class="mb-1">Booking requests</h2><p class="text-muted mb-0">Review requests for properties you host.</p></div>
+  <% if (!bookings.length) { %><div class="alert alert-light border">You don't have any booking requests yet.</div><% } %>
+  <div class="row g-3">
+    <% bookings.forEach((booking) => { %>
+      <div class="col-12"><div class="card shadow-sm"><div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap gap-2"><h5><%= booking.listing ? booking.listing.title : "Property unavailable" %></h5><span class="badge <%= booking.status === 'Confirmed' ? 'bg-success' : booking.status === 'Pending' ? 'bg-warning text-dark' : 'bg-secondary' %>"><%= booking.status %></span></div>
+        <p class="mb-1"><strong>Guest:</strong> <%= booking.guest ? booking.guest.username : "Guest" %> <% if (booking.guest && booking.guest.email) { %>(<%= booking.guest.email %>)<% } %></p>
+        <p class="mb-1"><strong>Dates:</strong> <%= booking.checkIn.toLocaleDateString("en-IN") %> – <%= booking.checkOut.toLocaleDateString("en-IN") %></p>
+        <p class="mb-1"><strong>Guests:</strong> <%= booking.guests %> &nbsp; <strong>Total:</strong> ₹<%= booking.totalPrice.toLocaleString("en-IN") %></p>
+        <% if (booking.status === "Pending") { %>
+          <div class="d-flex gap-2 mt-3">
+            <form method="POST" action="/bookings/<%= booking._id %>/status?_method=PATCH"><input type="hidden" name="status" value="Confirmed"><button class="btn btn-sm btn-success">Accept request</button></form>
+            <form method="POST" action="/bookings/<%= booking._id %>/status?_method=PATCH"><input type="hidden" name="status" value="Rejected"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+          </div>
+        <% } %>
+      </div></div>
+    <% }) %>
+  </div>
+</div>

@@ -25,10 +25,10 @@ router
   .route("/")
   .get(wrapAsync(listingcontroller.index))
   .post(
-    isLoggedIn,
-    upload.single("listing[image]"), // 👈 1. Upload MUST run FIRST so req.body gets populated
-    validateListing,                 // 👈 2. Validation runs SECOND
-    wrapAsync(listingcontroller.create)
+  isLoggedIn,
+  upload.single("listing[image]"), 
+  validateListing,                 
+  wrapAsync(listingcontroller.create)
   );
 
 // NEW ROUTE

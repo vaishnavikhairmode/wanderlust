@@ -16,6 +16,7 @@ const User = require("./models/user.js");
 const listingRouter = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const bookingRouter = require("./routes/booking.js");
 const ExpressError = require("./utils/ExpressError.js");
 
 const app = express();
@@ -37,10 +38,6 @@ app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
 const MONGO_URI = process.env.MONGO_URI || process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderlust";
-
-mongoose.connect(MONGO_URI).catch((err) => {
-  console.error("MongoDB connection failed", err.message);
-});
 
 const sessionOptions = {
   secret: process.env.SESSION_SECRET,
@@ -77,15 +74,53 @@ app.get("/", (req, res) => {
 app.use("/", userRouter);
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviews);
+app.use("/bookings", bookingRouter);
 
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
 });
 
 app.use((err, req, res, next) => {
-  const { statusCode = 500, message = "Something went wrong" } = err;
+  const statusCode = err.statusCode || err.status || 500;
+  const message =
+    statusCode >= 500
+      ? "Something went wrong. Please try again later."
+      : err.message || "Something went wrong";
+
+  if (statusCode >= 500) {
+    console.error("Unhandled application error.", err);
+  }
+
   res.status(statusCode).render("error.ejs", { message, statusCode });
 });
 
 const PORT = process.env.PORT || 8080;
-app.listen(PORT);
+
+async function startServer() {
+  try {
+    await mongoose.connect(MONGO_URI);
+    await User.ensureEmailUniqueIndex();
+    app.listen(PORT);
+  } catch (err) {
+    if (err.code === "DUPLICATE_EMAILS_FOUND") {
+      console.error(err.message);
+      err.duplicateEmailGroups.forEach((group) => {
+        const users = group.users
+          .map((user) => `${user.email} (user ID: ${user.userId})`)
+          .join(", ");
+        console.error(`Duplicate email "${group.email}": ${users}`);
+      });
+    } else {
+      console.error("Application startup failed.", err);
+    }
+
+    try {
+      await mongoose.disconnect();
+    } catch (disconnectError) {
+      console.error("Failed to disconnect from MongoDB after startup failure.", disconnectError);
+    }
+    process.exitCode = 1;
+  }
+}
+
+startServer();
