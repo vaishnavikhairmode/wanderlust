@@ -45,7 +45,7 @@
             <div class="row g-3">
               <div class="col-md-4"><label for="checkIn" class="form-label">Check-in</label><input type="date" class="form-control" id="checkIn" name="checkIn" required></div>
               <div class="col-md-4"><label for="checkOut" class="form-label">Check-out</label><input type="date" class="form-control" id="checkOut" name="checkOut" required></div>
-              <div class="col-md-4"><label for="guests" class="form-label">Guests</label><input type="number" class="form-control" id="guests" name="guests" min="1" max="20" value="1" required></div>
+              <div class="col-md-4"><label for="guests" class="form-label">Guests</label><input type="number" class="form-control" id="guests" name="guests" min="1" max="6"  step="1" value="1" required></div>
             </div>
             <div class="mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
               <strong id="booking-total" class="fs-5">Select dates to see the total</strong>
@@ -76,44 +76,51 @@
     <hr>
 
     <!-- Review Form -->
-    <% if(currUser) { %>
-      <h4 class="mb-3">Leave a Review</h4>
-      <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation mb-4">
+   <!-- Review Form -->
+<h4 class="mb-3">Leave a Review</h4>
 
-        <div class="mb-3">
-          <label class="form-label">Rating</label>
-          <!-- Starability Rating Widget -->
-          <fieldset class="starability-slot">
-            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
-            <input type="radio" id="first-rate1" name="review[rating]" value="1" />
-            <label for="first-rate1" title="Terrible">1 star</label>
-            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
-            <label for="first-rate2" title="Not good">2 stars</label>
-            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
-            <label for="first-rate3" title="Average">3 stars</label>
-            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
-            <label for="first-rate4" title="Very good">4 stars</label>
-            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
-            <label for="first-rate5" title="Amazing">5 stars</label>
-          </fieldset>
-        </div>
+<% if(currUser) { %>
+  <form action="/listings/<%= listing._id %>/reviews" method="POST"
+        novalidate class="needs-validation mb-4">
 
-        <div class="mb-3">
-          <label for="comment" class="form-label">Your Comment</label>
-          <textarea name="review[comment]" id="comment" rows="4" class="form-control" placeholder="Share your experience..." required></textarea>
-          <div class="invalid-feedback">Please add a comment before submitting.</div>
-        </div>
+    <div class="mb-3">
+      <label class="form-label">Rating</label>
+      <fieldset class="starability-slot">
+        <input type="radio" id="no-rate" class="input-no-rate"
+               name="review[rating]" value="1" checked />
+        <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+        <label for="first-rate1" title="Terrible">1 star</label>
+        <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+        <label for="first-rate2" title="Not good">2 stars</label>
+        <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+        <label for="first-rate3" title="Average">3 stars</label>
+        <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+        <label for="first-rate4" title="Very good">4 stars</label>
+        <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+        <label for="first-rate5" title="Amazing">5 stars</label>
+      </fieldset>
+    </div>
 
-        <button class="btn btn-dark">
-          <i class="fa-solid fa-paper-plane"></i> Submit Review
-        </button>
-      </form>
-      <hr>
-    <% } else { %>
-      <div class="alert alert-light border mb-4">
-        <a href="/login" class="text-dark fw-bold">Login</a> to leave a review.
-      </div>
-    <% } %>
+    <div class="mb-3">
+      <label for="comment" class="form-label">Your Comment</label>
+      <textarea name="review[comment]" id="comment" rows="4"
+        class="form-control" placeholder="Share your experience..." required></textarea>
+      <div class="invalid-feedback">Please add a comment before submitting.</div>
+    </div>
+
+    <button class="btn btn-dark">
+      <i class="fa-solid fa-paper-plane"></i> Submit Review
+    </button>
+  </form>
+
+<% } else { %>
+  <p class="text-muted mb-4">
+    <a href="/login" class="fw-bold text-dark">Log in</a>
+    to write a review.
+  </p>
+<% } %>
+
+<hr>
 
     <!-- Reviews List -->
     <h4>Reviews (<%= listing.reviews.length %>)</h4>

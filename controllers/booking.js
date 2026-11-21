@@ -1,7 +1,7 @@
 const Booking = require("../models/booking");
 const Listing = require("../models/listing");
 
-const blockingStatuses = ["Pending", "Confirmed"];
+const blockingStatuses = ["Confirmed"];
 
 function parseDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
@@ -31,8 +31,8 @@ exports.create = async (req, res) => {
     req.flash("error", "Choose valid future check-in and check-out dates.");
     return res.redirect(`/listings/${listingId}`);
   }
-  if (!Number.isInteger(guests) || guests < 1 || guests > 20) {
-    req.flash("error", "Guest count must be between 1 and 20.");
+  if (!Number.isInteger(guests) || guests < 1 || guests > 6) {
+    req.flash("error", "Guest count must be between 1 and 6.");
     return res.redirect(`/listings/${listingId}`);
   }
 
@@ -43,7 +43,7 @@ exports.create = async (req, res) => {
     checkOut: { $gt: checkIn },
   });
   if (conflict) {
-    req.flash("error", "Those dates are already requested or booked. Please choose different dates.");
+    req.flash("error", "Those dates are already  booked. Please choose different dates.");
     return res.redirect(`/listings/${listingId}`);
   }
 
@@ -59,8 +59,13 @@ exports.create = async (req, res) => {
     totalPrice: listing.price * nights,
   });
   await booking.save();
-  req.flash("success", "Booking request sent! You can track it in My Bookings.");
-  res.redirect("/bookings/mine");
+
+req.flash(
+  "success",
+  "Booking request sent successfully! You can track your booking in My Bookings."
+);
+
+res.redirect(`/listings/${listingId}`);
 };
 
 exports.myBookings = async (req, res) => {
@@ -75,10 +80,25 @@ exports.hostBookings = async (req, res) => {
   const bookings = await Booking.find({ host: req.user._id })
     .populate("listing")
     .populate("guest", "username email")
-    .sort({ createdAt: -1 });
+    .lean();
+
+  const priority = {
+    Pending: 1,
+    Confirmed: 2,
+    Rejected: 3,
+    Cancelled: 4
+  };
+
+  bookings.sort((a, b) => {
+    return (
+      priority[a.status] - priority[b.status] ||
+      new Date(a.createdAt) - new Date(b.createdAt) ||
+      a._id.toString().localeCompare(b._id.toString())
+    );
+  });
+
   res.render("bookings/host", { bookings });
 };
-
 exports.updateStatus = async (req, res) => {
   const { bookingId } = req.params;
   const { status } = req.body;
@@ -112,10 +132,10 @@ exports.updateStatus = async (req, res) => {
 
 exports.cancel = async (req, res) => {
   const booking = await Booking.findOne({ _id: req.params.bookingId, guest: req.user._id });
-  if (!booking || !["Pending", "Confirmed"].includes(booking.status)) {
-    req.flash("error", "This booking cannot be cancelled.");
-    return res.redirect("/bookings/mine");
-  }
+ if (!booking || booking.status !== "Pending") {
+  req.flash("error", "Only pending bookings can be cancelled.");
+  return res.redirect("/bookings/mine");
+}
   booking.status = "Cancelled";
   await booking.save();
   req.flash("success", "Booking cancelled.");

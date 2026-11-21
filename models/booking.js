@@ -7,7 +7,7 @@ const bookingSchema = new Schema({
   host: { type: Schema.Types.ObjectId, ref: "User", required: true },
   checkIn: { type: Date, required: true },
   checkOut: { type: Date, required: true },
-  guests: { type: Number, required: true, min: 1, max: 20 },
+  guests: { type: Number, required: true, min: 1, max: 6 },
   nightlyPrice: { type: Number, required: true, min: 0 },
   totalPrice: { type: Number, required: true, min: 0 },
   status: {

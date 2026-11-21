@@ -17,9 +17,15 @@
           <p class="mb-1"><strong>Dates:</strong> <%= booking.checkIn.toLocaleDateString("en-IN") %> – <%= booking.checkOut.toLocaleDateString("en-IN") %></p>
           <p class="mb-1"><strong>Guests:</strong> <%= booking.guests %> &nbsp; <strong>Host:</strong> <%= booking.host ? booking.host.username : "Host" %></p>
           <p class="mb-2"><strong>Total:</strong> ₹<%= booking.totalPrice.toLocaleString("en-IN") %></p>
-          <% if (["Pending", "Confirmed"].includes(booking.status)) { %>
-            <form method="POST" action="/bookings/<%= booking._id %>/cancel?_method=PATCH" onsubmit="return confirm('Cancel this booking?')"><button class="btn btn-sm btn-outline-danger">Cancel booking</button></form>
-          <% } %>
+          <% if (booking.status === "Pending") { %>
+  <form method="POST"
+        action="/bookings/<%= booking._id %>/cancel?_method=PATCH"
+        onsubmit="return confirm('Cancel this booking?')">
+    <button class="btn btn-sm btn-outline-danger" type="submit">
+      Cancel booking
+    </button>
+  </form>
+<% } %>
         </div></div>
       </div></div></div>
     <% }) %>
